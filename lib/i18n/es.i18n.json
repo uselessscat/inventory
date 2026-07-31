@@ -1,0 +1,117 @@
+{
+  "app": {
+    "title": "Inventario"
+  },
+  "common": {
+    "retry": "Reintentar",
+    "cancel": "Cancelar",
+    "save": "Guardar"
+  },
+  "barcodeScanner": {
+    "title": "Escanear código de barras",
+    "instructions": "Alinea el código de barras dentro del recuadro.",
+    "cameraError": "No se pudo iniciar la cámara. Revisa el permiso de cámara e inténtalo nuevamente.",
+    "turnFlashOn": "Encender flash",
+    "turnFlashOff": "Apagar flash",
+    "switchCamera": "Cambiar cámara"
+  },
+  "validation": {
+    "createInventoryNameRequired": "El nombre es obligatorio.",
+    "createProductNameRequired": "El nombre del producto es obligatorio.",
+    "stockMovementQuantityRequired": "Ingresa una cantidad válida.",
+    "deleteInventoryNameMismatch": "El nombre ingresado no coincide con el inventario.",
+    "deleteProductNameMismatch": "El nombre ingresado no coincide con el producto.",
+    "updateInventoryNameRequired": "El nombre del inventario es obligatorio.",
+    "updateProductNameRequired": "El nombre del producto es obligatorio."
+  },
+  "inventory": {
+    "fields": {
+      "nameLabel": "Nombre",
+      "nameHint": "Ej. Bodega central",
+      "descriptionLabel": "Descripción",
+      "descriptionHint": "Opcional"
+    },
+    "home": {
+      "title": "Inventarios",
+      "createCta": "Crear inventario",
+      "noDescription": "Sin descripción",
+      "emptyTitle": "No hay inventarios",
+      "emptyDescription": "La tabla local inventories no tiene registros activos para mostrar.",
+      "errorTitle": "No se pudo cargar el inventario"
+    },
+    "createDialog": {
+      "title": "Nuevo inventario",
+      "nameRequired": "Ingresa un nombre",
+      "createError": "No se pudo crear el inventario: $details"
+    },
+    "detail": {
+      "notFoundTitle": "Inventario",
+      "errorTitle": "Inventario",
+      "productsTab": "Productos",
+      "transactionsTab": "Transacciones",
+      "detailsTab": "Detalles",
+      "notFoundMessage": "No se encontró el inventario.",
+      "nameRequired": "Ingresa un nombre",
+      "productCountLabel": "Cantidad de productos",
+      "dataActionsTitle": "Datos del inventario",
+      "importCta": "Importar",
+      "exportCta": "Exportar",
+      "importComingSoon": "La importación estará disponible próximamente.",
+      "exportComingSoon": "La exportación estará disponible próximamente.",
+      "deleteCta": "Eliminar inventario",
+      "deleteDialogTitle": "Eliminar inventario",
+      "deleteDialogMessage": "Esta acción es definitiva. Escribe exactamente \"$name\" para confirmar.",
+      "deleteConfirmationLabel": "Nombre del inventario",
+      "deleteConfirmationRequired": "Ingresa el nombre del inventario",
+      "deleteConfirmationMismatch": "El nombre ingresado no coincide",
+      "deleteDefinitiveCta": "Eliminar definitivamente",
+      "deleteError": "No se pudo eliminar el inventario: $details",
+      "searchHint": "Buscar producto",
+      "createProductCta": "Crear producto",
+      "productsEmpty": "No hay productos en este inventario.",
+      "productsError": "No se pudieron cargar los productos.",
+      "transactionsEmpty": "No hay transacciones para mostrar.",
+      "noBarcode": "Sin barcode"
+    },
+    "productDialog": {
+      "title": "Nuevo producto",
+      "nameLabel": "Nombre",
+      "nameHint": "Ej. Café molido",
+      "barcodeLabel": "Barcode",
+      "barcodeHint": "Opcional",
+      "descriptionLabel": "Descripción",
+      "descriptionHint": "Opcional",
+      "categoriesLabel": "Categorías",
+      "categoriesHint": "Ej. Café en grano",
+      "categoriesHelper": "Presiona Enter para agregar cada categoría.",
+      "removeCategory": "Quitar categoría $name",
+      "nameRequired": "Ingresa un nombre",
+      "createError": "No se pudo crear el producto: $details"
+    },
+    "productDetail": {
+      "notFoundTitle": "Producto",
+      "errorTitle": "Producto",
+      "detailsTab": "Detalles",
+      "operationTab": "Operación",
+      "transactionsTab": "Transacciones",
+      "operationTypeLabel": "Tipo de movimiento",
+      "operationIn": "Entrada",
+      "operationOut": "Salida",
+      "operationAdjustment": "Ajuste",
+      "quantityLabel": "Cantidad",
+      "quantityRequired": "Ingresa una cantidad",
+      "noteLabel": "Nota",
+      "noteHint": "Opcional",
+      "deleteCta": "Eliminar producto",
+      "deleteDialogTitle": "Eliminar producto",
+      "deleteDialogMessage": "Esta acción quitará el producto de este inventario. Escribe exactamente \"$name\" para confirmar.",
+      "deleteConfirmationLabel": "Nombre del producto",
+      "deleteConfirmationRequired": "Ingresa el nombre del producto",
+      "deleteConfirmationMismatch": "El nombre ingresado no coincide",
+      "deleteDefinitiveCta": "Eliminar definitivamente",
+      "deleteError": "No se pudo eliminar el producto: $details",
+      "movementsEmpty": "No hay transacciones para mostrar.",
+      "movementsError": "No se pudieron cargar las transacciones."
+    }
+  }
+}
