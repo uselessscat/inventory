@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:inventory/gen/strings.g.dart';
+import 'package:inventory/presentation/shared/widgets/barcode_scan_button.dart';
 import 'package:inventory/presentation/shared/widgets/category_input.dart';
 
 import 'create_product_controller.dart';
@@ -64,6 +65,7 @@ class _CreateProductPageState extends ConsumerState<CreateProductPage> {
               decoration: InputDecoration(
                 labelText: context.t.inventory.productDialog.barcodeLabel,
                 hintText: context.t.inventory.productDialog.barcodeHint,
+                suffixIcon: BarcodeScanButton(controller: _barcodeController),
               ),
               textInputAction: TextInputAction.next,
             ),

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:inventory/domain/product/product_detail.dart';
 import 'package:inventory/gen/strings.g.dart';
 import 'package:inventory/presentation/product_detail/product_detail_controller.dart';
+import 'package:inventory/presentation/shared/widgets/barcode_scan_button.dart';
 import 'package:inventory/presentation/shared/widgets/category_input.dart';
 
 class ProductDetailsForm extends ConsumerStatefulWidget {
@@ -87,7 +88,10 @@ class _ProductDetailsFormState extends ConsumerState<ProductDetailsForm> {
                   const SizedBox(height: 12),
                   TextFormField(
                     controller: _barcodeController,
-                    decoration: InputDecoration(labelText: context.t.inventory.productDialog.barcodeLabel),
+                    decoration: InputDecoration(
+                      labelText: context.t.inventory.productDialog.barcodeLabel,
+                      suffixIcon: BarcodeScanButton(controller: _barcodeController),
+                    ),
                     textInputAction: TextInputAction.next,
                   ),
                   const SizedBox(height: 12),

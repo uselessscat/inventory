@@ -56,7 +56,7 @@ void main() {
     expect(find.text('780000000001'), findsOneWidget);
     expect(find.text('Café · Orgánico'), findsOneWidget);
     expect(find.text('12'), findsOneWidget);
-    expect(find.byIcon(Symbols.barcode), findsOneWidget);
+    expect(find.byIcon(Symbols.barcode), findsNWidgets(2));
     expect(find.byIcon(Symbols.sell), findsOneWidget);
     expect(find.byType(SearchBar), findsOneWidget);
     expect(find.byIcon(Symbols.add_rounded), findsOneWidget);

@@ -102,6 +102,9 @@ class Translations$barcodeScanner$es {
 
 	/// es: 'Cambiar cámara'
 	String get switchCamera => 'Cambiar cámara';
+
+	/// es: 'Escanear código de barras'
+	String get scanCta => 'Escanear código de barras';
 }
 
 // Path: validation
@@ -558,6 +561,7 @@ extension on Translations {
 			'barcodeScanner.turnFlashOn' => 'Encender flash',
 			'barcodeScanner.turnFlashOff' => 'Apagar flash',
 			'barcodeScanner.switchCamera' => 'Cambiar cámara',
+			'barcodeScanner.scanCta' => 'Escanear código de barras',
 			'validation.createInventoryNameRequired' => 'El nombre es obligatorio.',
 			'validation.createProductNameRequired' => 'El nombre del producto es obligatorio.',
 			'validation.stockMovementQuantityRequired' => 'Ingresa una cantidad válida.',

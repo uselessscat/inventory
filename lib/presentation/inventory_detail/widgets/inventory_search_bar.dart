@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '/gen/strings.g.dart';
+import '/presentation/shared/widgets/barcode_scan_button.dart';
 
 class InventorySearchBar extends StatelessWidget {
   const InventorySearchBar({
@@ -26,6 +27,16 @@ class InventorySearchBar extends StatelessWidget {
         padding: EdgeInsets.fromLTRB(16, 8, 16, bottomPadding > 0 ? 8 : 16),
         child: Row(
           children: [
+            Tooltip(
+              message: context.t.barcodeScanner.scanCta,
+              child: FloatingActionButton.small(
+                heroTag: 'scan-barcode',
+                onPressed: () => scanBarcode(context, controller, onChanged: onChanged),
+                shape: const CircleBorder(),
+                child: const Icon(Symbols.barcode),
+              ),
+            ),
+            const SizedBox(width: 12),
             Expanded(
               child: SearchBar(
                 controller: controller,

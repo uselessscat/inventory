@@ -13,7 +13,8 @@
     "cameraError": "No se pudo iniciar la cámara. Revisa el permiso de cámara e inténtalo nuevamente.",
     "turnFlashOn": "Encender flash",
     "turnFlashOff": "Apagar flash",
-    "switchCamera": "Cambiar cámara"
+    "switchCamera": "Cambiar cámara",
+    "scanCta": "Escanear código de barras"
   },
   "validation": {
     "createInventoryNameRequired": "El nombre es obligatorio.",
