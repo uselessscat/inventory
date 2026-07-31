@@ -27,13 +27,21 @@ class StockDao extends DatabaseAccessor<AppDatabase> with _$StockDaoMixin {
                 inventoryProducts.deletedAt.isNull() &
                 products.deletedAt.isNull(),
           )
-          ..groupBy([inventoryProducts.id, products.id, products.name, products.description, products.barcode])
-          ..orderBy([OrderingTerm.asc(products.name.lower())]);
+          ..groupBy([inventoryProducts.id, products.id, products.name, products.description, products.barcode]);
 
-    final normalizedSearch = search.trim().toLowerCase();
-    if (normalizedSearch.isNotEmpty) {
-      final pattern = '%$normalizedSearch%';
-      query.where(products.name.lower().like(pattern) | products.barcode.lower().like(pattern));
+    final searchTerms = _extractSearchTerms(search);
+    if (searchTerms.isNotEmpty) {
+      for (final term in searchTerms) {
+        final pattern = '%$term%';
+        query.where(products.name.lower().like(pattern) | products.barcode.lower().like(pattern));
+      }
+
+      final score = _relevanceScore(searchTerms);
+      query
+        ..addColumns([score])
+        ..orderBy([OrderingTerm(expression: score, mode: OrderingMode.desc), OrderingTerm.asc(products.name.lower())]);
+    } else {
+      query.orderBy([OrderingTerm.asc(products.name.lower())]);
     }
 
     final rows = await query.get();
@@ -141,6 +149,51 @@ class StockDao extends DatabaseAccessor<AppDatabase> with _$StockDaoMixin {
     return domain.StockMovementType.values.firstWhere(
       (type) => type.value == value,
       orElse: () => domain.StockMovementType.adjustment,
+    );
+  }
+
+  List<String> _extractSearchTerms(String search) {
+    return search.trim().toLowerCase().split(RegExp(r'\s+')).where((term) => term.isNotEmpty).toList();
+  }
+
+  Expression<int> _relevanceScore(List<String> terms) {
+    final phrase = terms.join(' ');
+    final firstTerm = terms.first;
+
+    Expression<int> score = const Constant(0);
+    score = score + _caseEquals(products.name.lower(), Constant(phrase), 1000);
+    score = score + _caseEquals(products.barcode.lower(), Constant(phrase), 900);
+    score = score + _caseStartsWith(products.name.lower(), Constant(firstTerm), 500);
+    score = score + _caseStartsWith(products.barcode.lower(), Constant(firstTerm), 400);
+
+    for (final term in terms) {
+      score = score + _caseContains(products.name.lower(), Constant(term), 100);
+      score = score + _caseContains(products.barcode.lower(), Constant(term), 50);
+    }
+
+    return score;
+  }
+
+  Expression<int> _caseEquals(Expression<String> column, Expression<String> value, int points) {
+    return CaseWhenExpression<int>(
+      cases: [CaseWhen<bool, int>(column.equalsExp(value), then: Constant(points))],
+      orElse: const Constant(0),
+    );
+  }
+
+  Expression<int> _caseStartsWith(Expression<String> column, Expression<String> value, int points) {
+    return CaseWhenExpression<int>(
+      cases: [CaseWhen<bool, int>(column.likeExp(value + const Constant('%')), then: Constant(points))],
+      orElse: const Constant(0),
+    );
+  }
+
+  Expression<int> _caseContains(Expression<String> column, Expression<String> value, int points) {
+    return CaseWhenExpression<int>(
+      cases: [
+        CaseWhen<bool, int>(column.likeExp(const Constant('%') + value + const Constant('%')), then: Constant(points)),
+      ],
+      orElse: const Constant(0),
     );
   }
 }

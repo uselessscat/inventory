@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -30,11 +32,14 @@ class InventoryDetailPage extends ConsumerStatefulWidget {
 
 class _InventoryDetailPageState extends ConsumerState<InventoryDetailPage> {
   final _searchController = TextEditingController();
+  final _searchDebounce = Duration(milliseconds: 300);
+  Timer? _searchDebounceTimer;
   String _search = '';
   _InventoryDetailTab _selectedTab = _InventoryDetailTab.products;
 
   @override
   void dispose() {
+    _searchDebounceTimer?.cancel();
     _searchController.dispose();
     super.dispose();
   }
@@ -118,19 +123,21 @@ class _InventoryDetailPageState extends ConsumerState<InventoryDetailPage> {
                             ),
                   },
                 ),
-              ],
-            ),
-            bottomNavigationBar: _selectedTab == _InventoryDetailTab.products
-                ? InventorySearchBar(
+                if (_selectedTab == _InventoryDetailTab.products)
+                  InventorySearchBar(
                     controller: _searchController,
                     onChanged: (value) {
-                      setState(() {
-                        _search = value;
+                      _searchDebounceTimer?.cancel();
+                      _searchDebounceTimer = Timer(_searchDebounce, () {
+                        setState(() {
+                          _search = value;
+                        });
                       });
                     },
                     onCreatePressed: () => context.push('/inventories/${widget.inventoryId}/products/new'),
-                  )
-                : null,
+                  ),
+              ],
+            ),
           );
         },
         error: (error, stackTrace) {
