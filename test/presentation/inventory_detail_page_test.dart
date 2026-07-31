@@ -93,10 +93,6 @@ void main() {
     expect(find.descendant(of: find.byType(AppBar), matching: find.text('Bodega Norte')), findsOneWidget);
     final inventory = await InventoryDao(database).fetchInventoryById(ids.inventoryId);
     expect(inventory?.description, 'Productos refrigerados');
-
-    await tester.tap(find.text('Importar'));
-    await tester.pump();
-    expect(find.text('La importación estará disponible próximamente.'), findsOneWidget);
   });
 
   testWidgets('top and system back return inventory detail to inventories', (tester) async {

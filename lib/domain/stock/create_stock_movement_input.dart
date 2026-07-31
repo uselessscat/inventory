@@ -39,6 +39,30 @@ class CreateStockMovementInput {
     );
   }
 
+  factory CreateStockMovementInput.fromSignedDelta({
+    required int inventoryProductId,
+    required StockMovementType type,
+    required double quantityDelta,
+    String? note,
+  }) {
+    if (quantityDelta == 0) {
+      throw const CreateStockMovementValidationException.quantityRequired();
+    }
+    if (type == StockMovementType.stockIn && quantityDelta < 0) {
+      throw const CreateStockMovementValidationException.quantityRequired();
+    }
+    if (type == StockMovementType.stockOut && quantityDelta > 0) {
+      throw const CreateStockMovementValidationException.quantityRequired();
+    }
+
+    return CreateStockMovementInput._(
+      inventoryProductId: inventoryProductId,
+      type: type,
+      quantityDelta: quantityDelta,
+      note: _normalizeOptionalText(note),
+    );
+  }
+
   static String? _normalizeOptionalText(String? value) {
     final trimmed = value?.trim();
     if (trimmed == null || trimmed.isEmpty) {

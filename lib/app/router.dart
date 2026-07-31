@@ -5,6 +5,8 @@ import 'package:inventory/presentation/create_inventory/create_inventory_page.da
 import 'package:inventory/presentation/create_product/create_product_page.dart';
 import 'package:inventory/presentation/inventory_detail/inventory_detail_page.dart';
 import 'package:inventory/presentation/inventory_home/inventory_home_page.dart';
+import 'package:inventory/presentation/inventory_import_export/inventory_import_export_controller.dart';
+import 'package:inventory/presentation/inventory_import_export/inventory_import_export_page.dart';
 import 'package:inventory/presentation/product_detail/product_detail_page.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -33,6 +35,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           final inventoryId = int.parse(state.pathParameters['inventoryId']!);
           final inventoryProductId = int.parse(state.pathParameters['inventoryProductId']!);
           return ProductDetailPage(inventoryId: inventoryId, inventoryProductId: inventoryProductId);
+        },
+      ),
+      GoRoute(
+        path: '/inventories/:inventoryId/import',
+        builder: (context, state) {
+          final inventoryId = int.parse(state.pathParameters['inventoryId']!);
+          return InventoryImportExportPage(inventoryId: inventoryId, mode: ImportExportMode.import);
+        },
+      ),
+      GoRoute(
+        path: '/inventories/:inventoryId/export',
+        builder: (context, state) {
+          final inventoryId = int.parse(state.pathParameters['inventoryId']!);
+          return InventoryImportExportPage(inventoryId: inventoryId, mode: ImportExportMode.export);
         },
       ),
     ],

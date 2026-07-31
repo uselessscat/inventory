@@ -112,10 +112,8 @@ class _InventoryDetailPageState extends ConsumerState<InventoryDetailPage> {
                           : InventoryDetailsForm(
                               inventory: inventory,
                               productsAsync: allProductsAsync,
-                              onImportPressed: () =>
-                                  _showComingSoonMessage(context, context.t.inventory.detail.importComingSoon),
-                              onExportPressed: () =>
-                                  _showComingSoonMessage(context, context.t.inventory.detail.exportComingSoon),
+                              onImportPressed: () => context.go('/inventories/${widget.inventoryId}/import'),
+                              onExportPressed: () => context.go('/inventories/${widget.inventoryId}/export'),
                               onDeletePressed: () => _showDeleteInventoryDialog(context, inventory),
                             ),
                   },
@@ -156,12 +154,6 @@ class _InventoryDetailPageState extends ConsumerState<InventoryDetailPage> {
 
   void _goBack(BuildContext context) {
     context.go('/');
-  }
-
-  void _showComingSoonMessage(BuildContext context, String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _showDeleteInventoryDialog(BuildContext context, Inventory inventory) async {

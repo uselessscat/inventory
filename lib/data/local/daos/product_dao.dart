@@ -100,4 +100,60 @@ class ProductDao extends DatabaseAccessor<AppDatabase> with _$ProductDaoMixin {
       ProductsCompanion(name: Value(input.name), description: Value(input.description), barcode: Value(input.barcode)),
     );
   }
+
+  Future<Product?> findProductByName(String name) async {
+    return (select(products)
+          ..where((table) => table.name.lower().equals(name.toLowerCase()) & table.deletedAt.isNull())
+          ..limit(1))
+        .getSingleOrNull();
+  }
+
+  Future<int> updateOrCreateProduct({
+    required String name,
+    String? description,
+    String? barcode,
+    required String createdAt,
+  }) async {
+    final existing = await findProductByName(name);
+    if (existing != null) {
+      await (update(products)..where((table) => table.id.equals(existing.id))).write(
+        ProductsCompanion(name: Value(name), description: Value(description), barcode: Value(barcode)),
+      );
+      return existing.id;
+    }
+
+    return into(products).insert(
+      ProductsCompanion.insert(
+        name: name,
+        description: Value(description),
+        barcode: Value(barcode),
+        createdAt: createdAt,
+      ),
+    );
+  }
+
+  Future<int> findOrAttachInventoryProduct({
+    required int inventoryId,
+    required int productId,
+    required String createdAt,
+  }) async {
+    final existing =
+        await (select(inventoryProducts)
+              ..where(
+                (table) =>
+                    table.inventoryId.equals(inventoryId) &
+                    table.productId.equals(productId) &
+                    table.deletedAt.isNull(),
+              )
+              ..limit(1))
+            .getSingleOrNull();
+
+    if (existing != null) {
+      return existing.id;
+    }
+
+    return into(
+      inventoryProducts,
+    ).insert(InventoryProductsCompanion.insert(inventoryId: inventoryId, productId: productId, createdAt: createdAt));
+  }
 }

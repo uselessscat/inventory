@@ -146,6 +146,8 @@ class Translations$inventory$es {
 	late final Translations$inventory$createDialog$es createDialog = Translations$inventory$createDialog$es._(_root);
 	late final Translations$inventory$detail$es detail = Translations$inventory$detail$es._(_root);
 	late final Translations$inventory$productDialog$es productDialog = Translations$inventory$productDialog$es._(_root);
+	late final Translations$inventory$importExport$es importExport = Translations$inventory$importExport$es._(_root);
+	late final Translations$inventory$excel$es excel = Translations$inventory$excel$es._(_root);
 	late final Translations$inventory$productDetail$es productDetail = Translations$inventory$productDetail$es._(_root);
 }
 
@@ -256,12 +258,6 @@ class Translations$inventory$detail$es {
 	/// es: 'Exportar'
 	String get exportCta => 'Exportar';
 
-	/// es: 'La importación estará disponible próximamente.'
-	String get importComingSoon => 'La importación estará disponible próximamente.';
-
-	/// es: 'La exportación estará disponible próximamente.'
-	String get exportComingSoon => 'La exportación estará disponible próximamente.';
-
 	/// es: 'Eliminar inventario'
 	String get deleteCta => 'Eliminar inventario';
 
@@ -351,6 +347,119 @@ class Translations$inventory$productDialog$es {
 
 	/// es: 'No se pudo crear el producto: $details'
 	String createError({required Object details}) => 'No se pudo crear el producto: ${details}';
+}
+
+// Path: inventory.importExport
+class Translations$inventory$importExport$es {
+	Translations$inventory$importExport$es._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// es: 'Importar datos'
+	String get importTitle => 'Importar datos';
+
+	/// es: 'Exportar datos'
+	String get exportTitle => 'Exportar datos';
+
+	/// es: 'Volver'
+	String get backCta => 'Volver';
+
+	/// es: 'Sin registros para mostrar.'
+	String get emptyLog => 'Sin registros para mostrar.';
+
+	/// es: 'Ocurrió un error inesperado'
+	String get unexpectedError => 'Ocurrió un error inesperado';
+
+	/// es: '$count productos encontrados.'
+	String productsFound({required Object count}) => '${count} productos encontrados.';
+
+	/// es: '$count movimientos encontrados.'
+	String movementsFound({required Object count}) => '${count} movimientos encontrados.';
+
+	/// es: 'Archivo generado.'
+	String get exportFileReady => 'Archivo generado.';
+
+	/// es: 'Producto procesado: $name'
+	String productProcessed({required Object name}) => 'Producto procesado: ${name}';
+
+	/// es: 'Fila $row de Movimientos: no se encontró el producto "$name".'
+	String movementProductNotFound({required Object row, required Object name}) => 'Fila ${row} de Movimientos: no se encontró el producto "${name}".';
+
+	/// es: '$count movimientos importados.'
+	String movementsImported({required Object count}) => '${count} movimientos importados.';
+
+	/// es: '$count movimientos omitidos por producto no encontrado.'
+	String movementsSkipped({required Object count}) => '${count} movimientos omitidos por producto no encontrado.';
+
+	/// es: 'Exportación de inventario'
+	String get shareSubject => 'Exportación de inventario';
+
+	/// es: 'No se seleccionó ningún archivo.'
+	String get noFileSelected => 'No se seleccionó ningún archivo.';
+}
+
+// Path: inventory.excel
+class Translations$inventory$excel$es {
+	Translations$inventory$excel$es._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// es: 'Productos'
+	String get productsSheetName => 'Productos';
+
+	/// es: 'Movimientos'
+	String get movementsSheetName => 'Movimientos';
+
+	List<String> get productHeaders => [
+		'nombre',
+		'descripcion',
+		'codigo_barras',
+		'categorias',
+	];
+	List<String> get movementHeaders => [
+		'producto',
+		'tipo',
+		'cantidad',
+		'nota',
+		'fecha',
+	];
+
+	/// es: 'No se pudieron generar los bytes del archivo Excel.'
+	String get exportError => 'No se pudieron generar los bytes del archivo Excel.';
+
+	/// es: 'No se encontró la hoja "$name".'
+	String productsSheetNotFound({required Object name}) => 'No se encontró la hoja "${name}".';
+
+	/// es: 'No se encontró la hoja "$name".'
+	String movementsSheetNotFound({required Object name}) => 'No se encontró la hoja "${name}".';
+
+	/// es: 'La hoja "$name" está vacía o solo contiene encabezados.'
+	String productsSheetEmpty({required Object name}) => 'La hoja "${name}" está vacía o solo contiene encabezados.';
+
+	/// es: 'La hoja "$name" está vacía o solo contiene encabezados.'
+	String movementsSheetEmpty({required Object name}) => 'La hoja "${name}" está vacía o solo contiene encabezados.';
+
+	/// es: 'Fila $row de $sheet: se omitió porque no tiene nombre.'
+	String productRowMissingName({required Object row, required Object sheet}) => 'Fila ${row} de ${sheet}: se omitió porque no tiene nombre.';
+
+	/// es: 'Fila $row de $sheet: se omitió porque no tiene producto.'
+	String movementRowMissingProduct({required Object row, required Object sheet}) => 'Fila ${row} de ${sheet}: se omitió porque no tiene producto.';
+
+	/// es: 'Fila $row de $sheet: tipo "$type" no es válido.'
+	String movementRowInvalidType({required Object row, required Object sheet, required Object type}) => 'Fila ${row} de ${sheet}: tipo "${type}" no es válido.';
+
+	/// es: 'Fila $row de $sheet: cantidad no es un número válido.'
+	String movementRowInvalidQuantity({required Object row, required Object sheet}) => 'Fila ${row} de ${sheet}: cantidad no es un número válido.';
+
+	/// es: 'Fila $row de $sheet: las categorías no pueden contener "$separator".'
+	String categoryCommaError({required Object row, required Object sheet, required Object separator}) => 'Fila ${row} de ${sheet}: las categorías no pueden contener "${separator}".';
+
+	/// es: 'No se encontraron productos ni movimientos para importar.'
+	String get noProductsOrMovements => 'No se encontraron productos ni movimientos para importar.';
 }
 
 // Path: inventory.productDetail
@@ -480,8 +589,6 @@ extension on Translations {
 			'inventory.detail.dataActionsTitle' => 'Datos del inventario',
 			'inventory.detail.importCta' => 'Importar',
 			'inventory.detail.exportCta' => 'Exportar',
-			'inventory.detail.importComingSoon' => 'La importación estará disponible próximamente.',
-			'inventory.detail.exportComingSoon' => 'La exportación estará disponible próximamente.',
 			'inventory.detail.deleteCta' => 'Eliminar inventario',
 			'inventory.detail.deleteDialogTitle' => 'Eliminar inventario',
 			'inventory.detail.deleteDialogMessage' => ({required Object name}) => 'Esta acción es definitiva. Escribe exactamente "${name}" para confirmar.',
@@ -509,6 +616,42 @@ extension on Translations {
 			'inventory.productDialog.removeCategory' => ({required Object name}) => 'Quitar categoría ${name}',
 			'inventory.productDialog.nameRequired' => 'Ingresa un nombre',
 			'inventory.productDialog.createError' => ({required Object details}) => 'No se pudo crear el producto: ${details}',
+			'inventory.importExport.importTitle' => 'Importar datos',
+			'inventory.importExport.exportTitle' => 'Exportar datos',
+			'inventory.importExport.backCta' => 'Volver',
+			'inventory.importExport.emptyLog' => 'Sin registros para mostrar.',
+			'inventory.importExport.unexpectedError' => 'Ocurrió un error inesperado',
+			'inventory.importExport.productsFound' => ({required Object count}) => '${count} productos encontrados.',
+			'inventory.importExport.movementsFound' => ({required Object count}) => '${count} movimientos encontrados.',
+			'inventory.importExport.exportFileReady' => 'Archivo generado.',
+			'inventory.importExport.productProcessed' => ({required Object name}) => 'Producto procesado: ${name}',
+			'inventory.importExport.movementProductNotFound' => ({required Object row, required Object name}) => 'Fila ${row} de Movimientos: no se encontró el producto "${name}".',
+			'inventory.importExport.movementsImported' => ({required Object count}) => '${count} movimientos importados.',
+			'inventory.importExport.movementsSkipped' => ({required Object count}) => '${count} movimientos omitidos por producto no encontrado.',
+			'inventory.importExport.shareSubject' => 'Exportación de inventario',
+			'inventory.importExport.noFileSelected' => 'No se seleccionó ningún archivo.',
+			'inventory.excel.productsSheetName' => 'Productos',
+			'inventory.excel.movementsSheetName' => 'Movimientos',
+			'inventory.excel.productHeaders.0' => 'nombre',
+			'inventory.excel.productHeaders.1' => 'descripcion',
+			'inventory.excel.productHeaders.2' => 'codigo_barras',
+			'inventory.excel.productHeaders.3' => 'categorias',
+			'inventory.excel.movementHeaders.0' => 'producto',
+			'inventory.excel.movementHeaders.1' => 'tipo',
+			'inventory.excel.movementHeaders.2' => 'cantidad',
+			'inventory.excel.movementHeaders.3' => 'nota',
+			'inventory.excel.movementHeaders.4' => 'fecha',
+			'inventory.excel.exportError' => 'No se pudieron generar los bytes del archivo Excel.',
+			'inventory.excel.productsSheetNotFound' => ({required Object name}) => 'No se encontró la hoja "${name}".',
+			'inventory.excel.movementsSheetNotFound' => ({required Object name}) => 'No se encontró la hoja "${name}".',
+			'inventory.excel.productsSheetEmpty' => ({required Object name}) => 'La hoja "${name}" está vacía o solo contiene encabezados.',
+			'inventory.excel.movementsSheetEmpty' => ({required Object name}) => 'La hoja "${name}" está vacía o solo contiene encabezados.',
+			'inventory.excel.productRowMissingName' => ({required Object row, required Object sheet}) => 'Fila ${row} de ${sheet}: se omitió porque no tiene nombre.',
+			'inventory.excel.movementRowMissingProduct' => ({required Object row, required Object sheet}) => 'Fila ${row} de ${sheet}: se omitió porque no tiene producto.',
+			'inventory.excel.movementRowInvalidType' => ({required Object row, required Object sheet, required Object type}) => 'Fila ${row} de ${sheet}: tipo "${type}" no es válido.',
+			'inventory.excel.movementRowInvalidQuantity' => ({required Object row, required Object sheet}) => 'Fila ${row} de ${sheet}: cantidad no es un número válido.',
+			'inventory.excel.categoryCommaError' => ({required Object row, required Object sheet, required Object separator}) => 'Fila ${row} de ${sheet}: las categorías no pueden contener "${separator}".',
+			'inventory.excel.noProductsOrMovements' => 'No se encontraron productos ni movimientos para importar.',
 			'inventory.productDetail.notFoundTitle' => 'Producto',
 			'inventory.productDetail.errorTitle' => 'Producto',
 			'inventory.productDetail.detailsTab' => 'Detalles',
